@@ -307,7 +307,7 @@ main{grid-template-columns:minmax(0,1fr) 368px}
     <button type="button" data-fix-scheme="v2" class="active" onclick="setFixingScheme('v2')">切至 V2 独立三圆孔 ✦</button>
   </div>
   <div class="cr-metrics">
-    <div><b>3.55 / 3.62M</b><span>V1(392面) / V2(416面)</span></div>
+    <div><b>3.87 / 3.93M</b><span>V1(452面) / V2(478面)</span></div>
     <div><b>44.8～55.2 mm</b><span>V2 五档轴距零盲区</span></div>
     <div><b>R4→R2.15</b><span>外圆角 · 360°平边≥1.20</span></div>
     <div><b>0.000000 mm³</b><span>9992+19300况零干涉</span></div>
@@ -354,7 +354,7 @@ main{grid-template-columns:minmax(0,1fr) 368px}
   <form class="cf-card" id="cfLockForm" onsubmit="return false;">
     <span class="cf-tag">AES-256-GCM 端到端加密保护 · V1/V2 双方案</span>
     <h1>ClearFLOW X63 · 双磁芯方案全能交互台</h1>
-    <p class="cf-sub">五重无损瘦身极速流式架构（首屏仅 6.5 MB）· 请输入口令解密加载 V1 单孔 / V2 三圆孔三维总装与开模图档：</p>
+    <p class="cf-sub">五重无损瘦身极速流式架构（首屏仅 6.4 MB）· 请输入口令解密加载 V1 单孔 / V2 三圆孔三维总装与开模图档：</p>
     <div class="cf-field">
       <input id="cfPwdInput" type="password" placeholder="请输入访问口令" autocomplete="current-password" enterkeyhint="go" required>
       <button type="button" class="cf-eye" id="cfEyeBtn" title="显示/隐藏口令">👁</button>
@@ -383,10 +383,10 @@ main{grid-template-columns:minmax(0,1fr) 368px}
   </div>
   <iframe id="cfReportFrame" title="可视化复核报告"></iframe>
 </div>
-<script src="./assets/three_bundle.js?v=3087ceec5d"></script>
+<script src="./assets/three_bundle.js?v=24ab91b5f8"></script>
 <script>
 (()=>{
-  const META = {"v":2,"ver":"3087ceec5d","iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"R+7FakeZy9VlI+a3QTQxePfdz+veDFXuOo+o+wVUUxn7EJ517MbQmFWVq7v6qQlaBwVcJs+mhV7K","sizes":{"boot":6856837,"pictures_hi":2182251,"single_v1":884852,"single_v2":897730,"archive_v1":12969855,"archive_v2":13165212,"report":955622,"studio":6922434}};
+  const META = {"v":2,"ver":"24ab91b5f8","iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"xuXAz5wi23dRVOjm18LD8dYlozimSuo3Zlq2miEKRQAyUk6+sB9//Wu0LxjZqaQNoWP1JkfShi8W","sizes":{"boot":6755729,"pictures_hi":2189592,"single_v1":949097,"single_v2":959847,"archive_v1":12521204,"archive_v2":12629055,"report":961143,"studio":6946532}};
   const STORE_KEY = 'cf_x63_dk_v1';
   const $ = id => document.getElementById(id);
   let activeKey = null;
