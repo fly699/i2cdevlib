@@ -62,7 +62,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   .top-hotspots{bottom:8px;left:8px;right:8px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:5px}
   .top-hotspots button{padding:5px 9px;font-size:11px;white-space:nowrap;flex-shrink:0}
 }
-</style>
+@media(max-width:700px){header{max-width:100vw;overflow:hidden}header .pill{display:none}header h1{flex:1;min-width:0}#cfBackMainBtn{padding:5px 9px!important;font-size:11.5px!important;flex-shrink:0}}</style>
 
 <style id="cfLockStyles">
   #cfLockGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 28%,#182b34 0%,#0b1419 72%);color:#ecf4f6;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
@@ -103,7 +103,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   <div class="right-info">
     <span>左键旋转 · 滚轮微距缩放 · 右键平移 · 快捷键 1-4 切模式</span>
   </div>
-<a href="./index.html" style="margin-left:auto;padding:6px 12px;border-radius:8px;background:#107568;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap">← 返回 3D 全能装配台</a></header>
+<a id="cfBackMainBtn" href="./index.html" style="margin-left:auto;padding:6px 12px;border-radius:8px;background:#107568;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap;flex-shrink:0">← 返回 3D 装配台</a></header>
 <main>
   <section class="viewport-wrap" id="vpWrap">
     <canvas id="glCanvas"></canvas>
@@ -217,7 +217,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 <script src="./assets/three_bundle.js"></script>
 <script>
 (()=>{
-  const META = {"v":1,"iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"BGC/Vc/ddleTG/c7qneCgwGEzBRU1FIs1ejU9gG56vim73zH9fVCfg9mxtNSFAiT1TCfkarBNwE1","sizes":{"boot":8610198,"pictures_hi":2405565,"single":790585,"archive":11635632,"report":747123,"studio":5947535}};
+  const META = {"v":1,"iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"H1pfcAul4ttsxX/Jzhxni/pANqdtV2Q42EbXJWrn1tlt7rRAfKiimY5iw/8+B6GRt6bPEs19zf+U","sizes":{"boot":8610198,"pictures_hi":2405565,"single":790585,"archive":11635632,"report":747123,"studio":5947535}};
   const STORE_KEY = 'cf_x63_dk_v1';
   const $ = id => document.getElementById(id);
 
