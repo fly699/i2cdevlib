@@ -97,7 +97,7 @@ header .brand-logo{display:block;width:145px;max-height:42px;height:auto;object-
 
 main{grid-template-columns:minmax(0,1fr) 368px}
 .cr-badge{background:#eaf6f3;color:#0e6458!important;border:1px solid #b7ddd6;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap;flex-shrink:0}
-.cr-scheme-box{background:linear-gradient(145deg,#f3fbf9,#edf5f8);border:1px solid #bcdad3;border-radius:9px;padding:10px!important;margin-bottom:13px!important}
+.cr-scheme-box{background:linear-gradient(145deg,#f3fbf9,#edf5f8);border:1px solid #bcdad3;border-radius:9px;padding:10px!important;margin-top:14px!important;margin-bottom:4px!important}
 .cr-scheme-hd{font-size:12.5px;color:#0f544a;margin-bottom:6px}
 .cr-scheme-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .cr-scheme-tabs button{padding:6px 6px;border-radius:7px;border:1px solid #bfd6d0;background:#fff;color:#27444c;font-weight:650;font-size:12px;line-height:1.28;text-align:center}
@@ -195,7 +195,9 @@ main{grid-template-columns:minmax(0,1fr) 368px}
 <section id="partPanel" aria-label="零件显隐与不透明度" hidden><div class="part-head"><strong>零件</strong><small>勾选显示 · 不透明度</small><button id="partClose" type="button">收起</button></div><div id="partTree"></div></section>
 <div class="hud"><span id="viewName">整机</span><span class="keyhelp">拖动旋转 · 滚轮缩放 · 快捷键 Z 斑马纹 / W 线框 / F 适配</span><button id="spin" aria-pressed="true">暂停旋转</button><select id="spinSpeed" aria-label="旋转速度" style="pointer-events:auto"><option value=".6">慢速</option><option value="1.2" selected>标准</option><option value="2.4">快速</option></select><select id="camOrient" aria-label="相机视角" style="pointer-events:auto"><option value="custom" hidden>视角</option><option value="iso" selected>轴测视</option><option value="front">正视</option><option value="back">后视</option><option value="left">左视</option><option value="right">右视</option><option value="top">俯视</option><option value="bottom">仰视</option><option value="shoulder">斜肩微距</option><option value="strap">底脚微距</option></select><button id="frame" style="margin-left:0">适配视野</button></div><div id="error">正在载入嵌入式模型…</div></section>
 <aside class="sidebar"><nav class="tabs"><button data-pane="assembly" class="active">装配</button><button data-pane="appearance">外观</button><button data-pane="measure">尺寸</button><button data-pane="galleryPane">图集</button><button data-pane="tolerance">公差</button><button data-pane="references">复核</button></nav>
-<section class="pane" id="assembly"><div class="group cr-scheme-box" id="dwSideWrap" data-scheme="v2">
+<section class="pane" id="assembly"><button id="fitNote" class="status wide" style="margin:0 0 16px;text-align:left">Clean Rebuild 双磁芯方案 · 复核报告与V1/V2模具工程包　›</button><div class="group"><h2>视图</h2><div class="pair"><button id="persp" class="active">透视投影</button><button id="ortho">正交投影</button></div><div class="row"><label for="explode">爆炸距离</label><output id="explodeValue">0%</output></div><input type="range" id="explode" min="0" max="100" value="0"></div>
+<div class="group"><h2>选择与拆件</h2><select id="part" class="wide" aria-label="选择零件或组件"></select><div class="pair" style="margin-top:8px"><button id="visible">隐藏所选</button><button id="isolate">单独查看</button></div><div class="row"><button id="showAll" class="wide">显示全部零件</button></div><h3>位移（mm）</h3><div class="xyz"><label>X<input id="moveX" type="number" step="1" value="0"></label><label>Y<input id="moveY" type="number" step="1" value="0"></label><label>Z<input id="moveZ" type="number" step="1" value="0"></label></div></div>
+<div class="group"><h2>剖切</h2><div class="row"><label><input type="checkbox" id="cutOn"> 启用剖切面</label><select id="cutAxis"><option>X</option><option>Y</option><option>Z</option></select><button id="cutFlip">反向</button></div><input type="range" id="cutOffset" min="-170" max="170" value="0" step=".25"><output id="cutValue" class="compact">0 mm</output></div><button id="reset" class="wide">还原装配与视角</button><div class="group cr-scheme-box" id="dwSideWrap" data-scheme="v2">
   <div class="cr-scheme-hd">
     <strong>磁芯固定方案切换（纯增量共存 · 实时联动3D）</strong>
   </div>
@@ -229,14 +231,14 @@ main{grid-template-columns:minmax(0,1fr) 368px}
           <strong>① 右支点俯视剖面（360° 满圈吃牙 &amp; 0.60 隔墙）</strong>
           <span class="cf-dw-mono" id="dwSide_pairBadge" style="color:#0284c7"></span>
         </div>
-        <svg id="dwSide_svgPlan" viewBox="0 0 388 238" class="cf-dw-svg"></svg>
+        <svg id="dwSide_svgPlan" viewBox="0 0 388 250" class="cf-dw-svg"></svg>
       </div>
       <div class="cf-dw-pane">
         <div class="cf-dw-hd">
           <strong>② 支点纵剖面（X-Z · 3 根 0.5° 标准圆镶针）</strong>
           <span class="cf-dw-mono" id="dwSide_clearBadge"></span>
         </div>
-        <svg id="dwSide_svgSec" viewBox="0 0 418 238" class="cf-dw-svg"></svg>
+        <svg id="dwSide_svgSec" viewBox="0 0 418 250" class="cf-dw-svg"></svg>
       </div>
     </div>
     <div class="cf-dw-halfnote" id="dwSide_halfNote" hidden></div>
@@ -272,9 +274,7 @@ main{grid-template-columns:minmax(0,1fr) 368px}
 
 
   </details>
-</div><button id="fitNote" class="status wide" style="margin:0 0 16px;text-align:left">Clean Rebuild 双磁芯方案 · 复核报告与V1/V2模具工程包　›</button><div class="group"><h2>视图</h2><div class="pair"><button id="persp" class="active">透视投影</button><button id="ortho">正交投影</button></div><div class="row"><label for="explode">爆炸距离</label><output id="explodeValue">0%</output></div><input type="range" id="explode" min="0" max="100" value="0"></div>
-<div class="group"><h2>选择与拆件</h2><select id="part" class="wide" aria-label="选择零件或组件"></select><div class="pair" style="margin-top:8px"><button id="visible">隐藏所选</button><button id="isolate">单独查看</button></div><div class="row"><button id="showAll" class="wide">显示全部零件</button></div><h3>位移（mm）</h3><div class="xyz"><label>X<input id="moveX" type="number" step="1" value="0"></label><label>Y<input id="moveY" type="number" step="1" value="0"></label><label>Z<input id="moveZ" type="number" step="1" value="0"></label></div></div>
-<div class="group"><h2>剖切</h2><div class="row"><label><input type="checkbox" id="cutOn"> 启用剖切面</label><select id="cutAxis"><option>X</option><option>Y</option><option>Z</option></select><button id="cutFlip">反向</button></div><input type="range" id="cutOffset" min="-170" max="170" value="0" step=".25"><output id="cutValue" class="compact">0 mm</output></div><button id="reset" class="wide">还原装配与视角</button></section>
+</div></section>
 <section class="pane" id="appearance" hidden><div class="group"><h2>标签图案</h2><canvas id="badgePreview" width="480" height="376" aria-label="当前标签预览"></canvas><div id="labelPatterns" class="labelPatterns" role="group" aria-label="选择标签图案"></div><h3><label for="badgeFooter">底部英文</label></h3><select class="wide" id="badgeFooter"></select></div><div class="group"><h2>材料颜色</h2><div id="colors"></div><button id="colorReset" class="wide">还原原配色</button></div><div class="group"><h2>局部透明</h2><select class="wide" id="transPart" aria-label="透明度作用对象"></select><div class="row"><label for="alpha">所选不透明度</label><output id="alphaValue">100%</output></div><input type="range" id="alpha" min="0" max="100" value="100"><div class="pair"><button id="shellXray">外壳半透明</button><button id="allOpaque">全部不透明</button></div></div></section>
 <section class="pane" id="measure" hidden><div class="group"><h2>两点测距</h2><p class="compact">在零件表面依次点取两点。读数为当前状态的三维直线距离，拆件时跟随端点更新。</p><button class="primary wide" id="pick">开始点选两点</button><p id="pickNote" class="status">单位 mm · 可在旋转、放大或剖切后取点。</p><details><summary>输入任意空间坐标</summary><p class="compact">管轴与壳体合模中面的交点为原点。X 向右、Y 向上、Z 向正面。坐标端点固定在装配坐标系。</p><div class="xyz" id="pointA"></div><div class="xyz" id="pointB"></div><button class="wide" id="addCoords">标注这两点</button></details></div><h2>尺寸标注</h2><div id="dims"></div><button id="clearDims" class="wide">清除全部标注</button></section>
 <section id="tolerance" class="pane" hidden>
@@ -310,7 +310,7 @@ main{grid-template-columns:minmax(0,1fr) 368px}
     <div><b>3.55 / 3.62M</b><span>V1(392面) / V2(416面)</span></div>
     <div><b>44.8～55.2 mm</b><span>V2 五档轴距零盲区</span></div>
     <div><b>R4→R2.15</b><span>外圆角 · 360°平边≥1.20</span></div>
-    <div><b>0.000000 mm³</b><span>9992+18940况零干涉</span></div>
+    <div><b>0.000000 mm³</b><span>9992+19300况零干涉</span></div>
   </div>
   <div class="pair" style="margin-top:8px">
     <button type="button" data-detail-sheet="V1与V2磁芯固定双方案">双方案俯视与纵剖对照</button>
@@ -383,10 +383,10 @@ main{grid-template-columns:minmax(0,1fr) 368px}
   </div>
   <iframe id="cfReportFrame" title="可视化复核报告"></iframe>
 </div>
-<script src="./assets/three_bundle.js?v=97412d45dd"></script>
+<script src="./assets/three_bundle.js?v=3087ceec5d"></script>
 <script>
 (()=>{
-  const META = {"v":2,"ver":"97412d45dd","iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"9yzoU0YBcR6c/UoTeaYFr8IddbuuEr8s/+IQbFTBY/wN4t45YXtXdzLFT9uNUdufsSUbg3xd8R9T","sizes":{"boot":6856794,"pictures_hi":2182251,"single_v1":884664,"single_v2":897524,"archive_v1":12969388,"archive_v2":13164710,"report":955339,"studio":6922434}};
+  const META = {"v":2,"ver":"3087ceec5d","iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"R+7FakeZy9VlI+a3QTQxePfdz+veDFXuOo+o+wVUUxn7EJ517MbQmFWVq7v6qQlaBwVcJs+mhV7K","sizes":{"boot":6856837,"pictures_hi":2182251,"single_v1":884852,"single_v2":897730,"archive_v1":12969855,"archive_v2":13165212,"report":955622,"studio":6922434}};
   const STORE_KEY = 'cf_x63_dk_v1';
   const $ = id => document.getElementById(id);
   let activeKey = null;
