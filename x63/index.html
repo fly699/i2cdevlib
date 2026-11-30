@@ -193,8 +193,8 @@ header .brand-logo{display:block;width:145px;max-height:42px;height:auto;object-
 <div class="group cr-scorecard">
   <h3>Clean Rebuild 全新正向参数化重做</h3>
   <div class="cr-metrics">
-    <div><b>3.86 MB</b><span>单壳STEP (原27.2M)</span></div>
-    <div><b>418 面</b><span>全壳面数 (0碎面)</span></div>
+    <div><b>3.55 MB</b><span>单壳STEP (原27.2M)</span></div>
+    <div><b>392 面</b><span>全壳面数 (0碎面)</span></div>
     <div><b>R4→R2.15</b><span>外圆角 · 360°平边≥1.20</span></div>
     <div><b>0.000 mm³</b><span>刚体零干涉 · 9992况0漏检</span></div>
   </div>
@@ -210,7 +210,7 @@ header .brand-logo{display:block;width:145px;max-height:42px;height:auto;object-
 <div class="group">
   <h2>模具厂交付与询价双导出</h2>
   <p class="compact">内置完整工程评审包（零重复存储切片技术，支持单壳询价包与全套工程包双导出）：</p>
-  <button class="primary wide" style="margin-bottom:7px;font-weight:650" onclick="r2Export('single')">⬇ 导出共模单壳询价包（ZIP · 0.92 MB）</button>
+  <button class="primary wide" style="margin-bottom:7px;font-weight:650" onclick="r2Export('single')">⬇ 导出共模单壳询价包（ZIP · 0.84 MB）</button>
   <button class="wide" style="margin-bottom:7px;border-color:#107568;color:#0d5c52;font-weight:600" onclick="r2Export('archive')">📦 导出完整模具厂工程包（39 项全套图档 ZIP）</button>
   <button class="wide" style="margin-bottom:7px" onclick="r2Export('report')">📄 打开可视化制作与装配复核报告（内置秒开）</button>
   <button class="wide" style="margin-bottom:7px;border-color:#2dd4bf;color:#0f766e;font-weight:600" onclick="location.href='./studio.html'">✨ 切换至 Class-A 双视口实时斑马纹对比台 ›</button>
@@ -234,7 +234,7 @@ header .brand-logo{display:block;width:145px;max-height:42px;height:auto;object-
   <form class="cf-card" id="cfLockForm" onsubmit="return false;">
     <span class="cf-tag">AES-256-GCM 端到端加密保护</span>
     <h1>ClearFLOW X63 · 全能交互与模具交付台</h1>
-    <p class="cf-sub">手机极速流式架构（首屏仅 9.4 MB）· 请输入访问口令解密加载三维总装与开模图档：</p>
+    <p class="cf-sub">手机极速流式架构（首屏仅 9.0 MB）· 请输入访问口令解密加载三维总装与开模图档：</p>
     <div class="cf-field">
       <input id="cfPwdInput" type="password" placeholder="请输入访问口令" autocomplete="current-password" enterkeyhint="go" required>
       <button type="button" class="cf-eye" id="cfEyeBtn" title="显示/隐藏口令">👁</button>
@@ -263,10 +263,10 @@ header .brand-logo{display:block;width:145px;max-height:42px;height:auto;object-
   </div>
   <iframe id="cfReportFrame" title="可视化复核报告"></iframe>
 </div>
-<script src="./assets/three_bundle.js"></script>
+<script src="./assets/three_bundle.js?v=d2cda8403a"></script>
 <script>
 (()=>{
-  const META = {"v":1,"iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"lLkxtpNeMhI4AY3XDDFkyhV8HSS9go2l9TacdWFTKrSHvjaLQukKstmZ75FRISRqyF3TunxZXJmn","sizes":{"boot":9836307,"pictures_hi":2410205,"single":960826,"archive":12705783,"report":751534,"studio":7388713}};
+  const META = {"v":1,"ver":"d2cda8403a","iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"rfYmO4uLUXUQGatfQ/mJb24JDEtdCJ/FKaruq4vCEhwAYSg3GTgyKHy9jhfKkbi3cT8cyI/TV3d8","sizes":{"boot":9391403,"pictures_hi":2408400,"single":884665,"archive":12211184,"report":750343,"studio":6780920}};
   const STORE_KEY = 'cf_x63_dk_v1';
   const $ = id => document.getElementById(id);
   let activeKey = null;
@@ -312,7 +312,7 @@ header .brand-logo{display:block;width:145px;max-height:42px;height:auto;object-
     return new Uint8Array(bits);
   }
   async function fetchWithProgress(url, totalHint, onProg){
-    const res = await fetch(url);
+    const res = await fetch(url + '?v=' + META.ver);
     if(!res.ok) throw new Error('网络请求失败 (' + res.status + ')');
     const total = Number(res.headers.get('content-length')) || totalHint || 0;
     if(!res.body || !total){
