@@ -114,13 +114,13 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     </div>
     <div class="vp-badge vp-right" id="badgeRight">
       <b>全新正向重做 · Clean Rebuild</b>
-      <span>3.26 MB ｜ 384 面 ｜ 0 个碎面 ｜ G2 Bezier + R4→R2.15 圆角</span>
+      <span>3.86 MB ｜ 418 面 ｜ 0 个碎面 ｜ 全周 2.00° 拔模 + R4→R2.15 圆角</span>
     </div>
     <div class="top-hotspots" id="hotspotBar">
       <button type="button" data-cam="iso" class="active">① 全局 3/4 视向</button>
-      <button type="button" data-cam="a36">② A36 上下壳顺接带</button>
+      <button type="button" data-cam="a36">② 上下壳统一拔模顺接带</button>
       <button type="button" data-cam="shoulder">③ 斜肩 G2 拐点与沉孔平边</button>
-      <button type="button" data-cam="flank">④ 2.2° 侧翼与磁芯槽口</button>
+      <button type="button" data-cam="flank">④ 2.0° 全周拔模侧翼与槽口</button>
       <button type="button" data-cam="strap">⑤ 底脚大圆角与同轴扎带耳</button>
       <button type="button" data-cam="inner">⑥ 内腔、止口与精密孔柱</button>
       <select id="stdViewSel" aria-label="标准正交方向切换" style="pointer-events:auto;background:rgba(23,27,34,.92);color:var(--text);border:1px solid var(--accent);border-radius:7px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer">
@@ -175,14 +175,14 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       <table class="cmp-table">
         <thead><tr><th>核验指标</th><th>原 R5.3</th><th>全新重做</th></tr></thead>
         <tbody>
-          <tr><td>单壳 STEP 体积</td><td>27.21 MB</td><td>3.26 MB</td></tr>
-          <tr><td>拓扑总面数</td><td>707 面</td><td>384 面</td></tr>
+          <tr><td>单壳 STEP 体积</td><td>27.21 MB</td><td>3.86 MB</td></tr>
+          <tr><td>拓扑总面数</td><td>707 面</td><td>418 面</td></tr>
           <tr><td>&lt;0.05 mm² 碎烂面</td><td>169 个</td><td>0 个</td></tr>
           <tr><td>零三角化坏面</td><td>2 个</td><td>0 个</td></tr>
-          <tr><td>样条控制极点</td><td>155,430</td><td>4,264</td></tr>
+          <tr><td>样条控制极点</td><td>155,430</td><td>6,940</td></tr>
           <tr><td>外棱圆角半径</td><td>R0.04~1.0</td><td>R4.0→R2.15</td></tr>
-          <tr><td>左肩360°平边</td><td>最窄 0.740</td><td>≥ 1.240 mm</td></tr>
-          <tr><td>止口配合侧隙</td><td>0.130 mm</td><td>0.127~0.133</td></tr>
+          <tr><td>左肩360°平边</td><td>最窄 0.740</td><td>≥ 1.200 mm</td></tr>
+          <tr><td>止口配合侧隙</td><td>0.130 mm</td><td>0.071~0.133</td></tr>
           <tr><td>刚体非啮合干涉</td><td>0.000 mm³</td><td>0.000000 mm³</td></tr>
         </tbody>
       </table>
@@ -200,7 +200,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   <form class="cf-card" id="cfLockForm" onsubmit="return false;">
     <span class="cf-tag">AES-256-GCM 端到端加密保护</span>
     <h1>ClearFLOW X63 · Class-A 双视口实时斑马纹评审台</h1>
-    <p class="cf-sub">对比原 R5.3 与 Clean Rebuild 原生曲面高光反射与斑马纹（5.7 MB）：</p>
+    <p class="cf-sub">对比原 R5.3 与 Clean Rebuild 原生曲面高光反射与斑马纹（7.0 MB）：</p>
     <div class="cf-field">
       <input id="cfPwdInput" type="password" placeholder="请输入访问口令" autocomplete="current-password" enterkeyhint="go" required>
       <button type="button" class="cf-eye" id="cfEyeBtn" title="显示/隐藏口令">👁</button>
@@ -217,7 +217,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 <script src="./assets/three_bundle.js"></script>
 <script>
 (()=>{
-  const META = {"v":1,"iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"H1pfcAul4ttsxX/Jzhxni/pANqdtV2Q42EbXJWrn1tlt7rRAfKiimY5iw/8+B6GRt6bPEs19zf+U","sizes":{"boot":8610198,"pictures_hi":2405565,"single":790585,"archive":11635632,"report":747123,"studio":5947535}};
+  const META = {"v":1,"iters":600000,"salt":"gixTGLzjfDuBDKIbCYVEEQ==","check":"lLkxtpNeMhI4AY3XDDFkyhV8HSS9go2l9TacdWFTKrSHvjaLQukKstmZ75FRISRqyF3TunxZXJmn","sizes":{"boot":9836307,"pictures_hi":2410205,"single":960826,"archive":12705783,"report":751534,"studio":7388713}};
   const STORE_KEY = 'cf_x63_dk_v1';
   const $ = id => document.getElementById(id);
 
